@@ -1,0 +1,33 @@
+{
+  "field_type": "gaussian_dirichlet_bc",
+  "seed": null,
+
+  "grid": {
+    "Elx": 32,
+    "Elz": 32,
+    "Elx_intp": 256,
+    "Elz_intp": 256
+  },
+
+  "samples": {
+    "batch_size": 3,
+    "data_vol_logspace_start": 1.0,
+    "data_vol_logspace_end": 1.0,
+    "num_processes": 1
+  },
+
+  "kernel": {
+    "anis": 0.5,
+    "length_scale_start": 0.01,
+    "length_scale_end": 0.03
+  },
+
+  "boundary_conditions": {
+    "forcing_top_bottom_dirichlet_bc": true,
+    "forcing_side_wall_periodic_bc": true
+  },
+
+  "output": {
+    "file": "data/data_driven_training/random_temperature/random_gaussian_kernel_temperature.npy"
+  }
+}

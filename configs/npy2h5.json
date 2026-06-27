@@ -1,0 +1,23 @@
+{
+  "input": {
+    "file": "data/data_driven_training/random_temperature/random_gaussian_kernel_temperature.npy"
+  },
+
+  "output": {
+    "dir": "data/data_driven_training/random_temperature/h5file",
+    "file_name_pattern": "{init_temp_name}_no{sample_index}.h5"
+  },
+
+  "mesh": {
+    "boxLength": 2.0,
+    "boxHeight": 1.0,
+    "periodic_x": false
+  },
+
+  "data": {
+    "start_index": 0,
+    "count": 4,
+    "reverse_vertical": false,
+    "forcing_side_wall_periodic_bc": true
+  }
+}

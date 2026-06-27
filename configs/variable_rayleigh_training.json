@@ -1,0 +1,85 @@
+{
+  "run_name": "2D_Thermal_Convection_run77_4_1_0",
+  "seed": 42,
+
+  "device": {
+    "cuda_no": 0
+  },
+
+  "data": {
+    "train_data_loc": "data/data_driven_training/variable_ra/training_dataset/",
+    "eval_data_loc": "data/data_driven_training/variable_ra/training_dataset/",
+    "train_size": 24000,
+    "eval_size": 100,
+    "split": {
+      "type": "random",
+      "seed": 42
+    },
+    "channels": {
+      "input": [
+        {
+          "name": "log10_ra",
+          "file": "train_gap5_input_ra.npy",
+          "transform": "log10",
+          "broadcast_to_grid": true
+        },
+        {
+          "name": "temperature",
+          "file": "train_gap5_input_temp.npy"
+        }
+      ],
+      "output": [
+        {
+          "name": "temperature_increment",
+          "file": "train_gap5_output_temp.npy",
+          "subtract": "train_gap5_input_temp.npy",
+          "scale": 10.0
+        },
+        {
+          "name": "ux",
+          "file": "train_gap5_output_velo1.npy",
+          "scale": 3162.2776601683795,
+          "divide_by": "train_gap5_input_ra.npy"
+        },
+        {
+          "name": "uz",
+          "file": "train_gap5_output_velo2.npy",
+          "scale": 3162.2776601683795,
+          "divide_by": "train_gap5_input_ra.npy"
+        }
+      ]
+    }
+  },
+
+  "model": {
+    "modes": 65,
+    "hidden_channels": 32,
+    "n_layers": 4,
+    "lifting_channel_ratio": 2,
+    "projection_channel_ratio": 2,
+    "rank": 1.0,
+    "grid_boundaries": [[0.0, 1.0], [0.0, 2.0]],
+    "in_channels": 2,
+    "out_channels": 3,
+    "restart": false,
+    "checkpoint": ""
+  },
+
+  "training": {
+    "epoch_number": 600,
+    "batch_size": 25,
+    "learning_rate": 0.00002,
+    "weight_decay": 0.0001,
+    "scheduler_milestones": [200, 400, 500],
+    "scheduler_gamma": 0.32,
+    "num_workers": 0,
+    "pin_memory": true,
+    "eval_metrics": ["l2", "h1"]
+  },
+
+  "output": {
+    "model_loc": "data/data_driven_training/variable_ra/",
+    "save_every_epoch": true,
+    "eval_loss_name": "evaluate_loss"
+  }
+}

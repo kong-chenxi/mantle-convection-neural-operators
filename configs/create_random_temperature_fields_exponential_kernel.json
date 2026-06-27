@@ -1,0 +1,32 @@
+{
+  "field_type": "exponential",
+  "seed": 0,
+
+  "grid": {
+    "Elx": 64,
+    "Elz": 64,
+    "Elx_intp": 128,
+    "Elz_intp": 128
+  },
+
+  "samples": {
+    "data_vol": 5,
+    "num_processes": 1
+  },
+
+  "kernel": {
+    "dim": 2,
+    "var": 1.0,
+    "anis": 0.5,
+    "length_scale": 8.0
+  },
+
+  "boundary_conditions": {
+    "forcing_top_bottom_dirichlet_bc": true,
+    "forcing_side_wall_periodic_bc": true
+  },
+
+  "output": {
+    "file": "data/stokes_pino_training/random_temperature/random_exponential_kernel_temperature.npy"
+  }
+}

@@ -1,0 +1,17 @@
+name: mantle-neural-operator
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy>=1.23
+  - scipy>=1.9
+  - h5py>=3.8
+  - matplotlib>=3.7
+  - jupyterlab>=4.0
+  - ipykernel>=6.0
+  - tqdm>=4.64
+  - pip:
+      - torch>=2.0
+      - neuraloperator>=1.0.0
+      - gstools>=1.5

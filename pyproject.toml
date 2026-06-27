@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mantle-convection-neural-operators"
+version = "0.1.0"
+description = "Lightweight neural-operator tools for forward and inverse mantle convection."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Chenxi Kong" },
+  { name = "Michael Gurnis" },
+  { name = "Zachary E. Ross" },
+]
+keywords = [
+  "mantle convection",
+  "neural operators",
+  "Fourier neural operator",
+  "geodynamics",
+  "inverse problems",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+  "numpy>=1.23",
+  "torch>=2.0",
+  "neuraloperator>=0.3",
+  "h5py>=3.8",
+  "scipy>=1.9",
+  "tqdm>=4.64",
+]
+
+[project.optional-dependencies]
+notebooks = [
+  "ipykernel>=6.0",
+  "jupyterlab>=4.0",
+  "matplotlib>=3.7",
+]
+random-fields = [
+  "gstools>=1.5",
+]
+dev = [
+  "pytest>=7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/kong-chenxi/mantle-convection-neural-operators"
+Repository = "https://github.com/kong-chenxi/mantle-convection-neural-operators"
+Paper = "https://xxx/xxx"
+Data = "https://data.caltech.edu/records/mx664-fpw98"
+
+[project.scripts]
+create-random-temperature-fields = "neural_operators.cli:create_random_temperature_fields_cli"
+data-driven-training = "neural_operators.cli:data_driven_training_cli"
+stokes-pino-training = "neural_operators.cli:stokes_pino_training_cli"
+npy2h5 = "neural_operators.cli:npy2h5_cli"
+h52train = "neural_operators.cli:h52train_cli"
+numerical-convection = "neural_operators.cli:numerical_convection_cli"
+list-model-registry = "neural_operators.cli:list_model_registry_cli"
+run-forward-integration = "neural_operators.cli:run_forward_integration_cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+neural_operators = ["configs/*.json"]

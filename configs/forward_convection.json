@@ -1,0 +1,62 @@
+{
+  "run": {
+    "run_note": "forward_convection_example",
+    "data_vol": 1,
+    "no_begin": 0
+  },
+
+  "input": {
+    "h5_dir": "data/data_driven_training/random_temperature/h5file",
+    "init_temp_name": "random_gaussian_kernel_temperature",
+    "file_pattern": "{init_temp_name}_no{sample_index}.h5"
+  },
+
+  "output": {
+    "location": "data/data_driven_training/ra_1e7/uw_outputs",
+    "save_temp": "lab_temp",
+    "save_velo_x": "lab_velo1",
+    "save_velo_z": "lab_velo2",
+    "save_ra": "fea_ra",
+    "save_state_flag": "output_state_flag",
+    "save_state_temp": "state_temp"
+  },
+
+  "mesh": {
+    "boxLength": 2.0,
+    "boxHeight": 1.0,
+    "Elx": 256,
+    "Elz": 256,
+    "periodic_x": true
+  },
+
+  "time": {
+    "auto_dt": false,
+    "steps_to_solve": 500,
+    "maximum_dimless_time": 0.00001,
+    "dp_to_store": 2,
+    "output_gap": 4
+  },
+
+  "physics": {
+    "seed": null,
+    "ra_min": 7.0,
+    "ra_max": 7.0,
+    "ra_random_scale": 0.16,
+    "visc0": 1.0,
+    "visc_min": 1.0,
+    "visc_max": 1000000.0,
+    "heat_flux": 0.0,
+    "temp_min": 0.0,
+    "temp_max": 1.0,
+    "bottom_temperature": 1.0,
+    "top_temperature": 0.0,
+    "advection_velocity_sign": 1.0
+  },
+
+  "continue_run": {
+    "enabled": false,
+    "mark": "c47",
+    "previous_enabled": false,
+    "previous_mark": "c45"
+  }
+}

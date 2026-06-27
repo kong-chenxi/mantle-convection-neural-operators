@@ -1,0 +1,21 @@
+{
+  "type": "forward_convection_neural_operator",
+  "device": "cpu",
+  "require_checkpoint": false,
+
+  "input": {
+    "temperature_file": "data/data_driven_training/random_temperature/random_gaussian_kernel_temperature.npy",
+    "sample_index": 0,
+    "rayleigh_number": 10000000.0
+  },
+
+  "integration": {
+    "n_steps": 2,
+    "enforce_boundary_conditions": true,
+    "save_velocity": true
+  },
+
+  "output": {
+    "file": "data/neural_operator_outputs/forward_integration/forward_integration_example.npz"
+  }
+}

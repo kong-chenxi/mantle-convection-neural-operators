@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the associated paper."
+title: "Forward and Inverse Mantle Convection with Neural Operators"
+authors:
+  - family-names: Kong
+    given-names: Chenxi
+  - family-names: Gurnis
+    given-names: Michael
+  - family-names: Ross
+    given-names: Zachary E.
+year: 2026
+version: "0.1.0"
+date-released: "2026-06-23"
+license: MIT
+repository-code: "https://github.com/kong-chenxi/mantle-convection-neural-operators.git"
+abstract: "Research code and lightweight examples for neural-operator-based forward and inverse mantle convection."
+preferred-citation:
+  type: article
+  title: "Forward and Inverse Mantle Convection with Neural Operators"
+  authors:
+    - family-names: Kong
+      given-names: Chenxi
+    - family-names: Gurnis
+      given-names: Michael
+    - family-names: Ross
+      given-names: Zachary E.
+  journal: "Geophysical Journal International"
+  year: 2026
+  status: accepted
+

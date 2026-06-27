@@ -1,0 +1,10 @@
+__pycache__/
+*.pid
+*.pyc
+*.log
+*.pth
+*.pt
+nohup.out
+/tmp/
+/references/
+

@@ -1,0 +1,16 @@
+name: mantle-numerical
+channels:
+  - geo-down-under
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.7
+  - underworld2=2.10.0b
+  - uwgeodynamics=2.10.0b
+  - numpy=1.20
+  - scipy=1.7
+  - h5py=2.10
+  - matplotlib=3.5
+  - jupyterlab=3
+  - ipykernel
+  - pip

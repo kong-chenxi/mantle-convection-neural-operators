@@ -1,0 +1,29 @@
+{
+  "input": {
+    "uw_output_location": "data/data_driven_training/ra_1e7/uw_outputs",
+    "h5_dir": "h5file",
+    "npy_dir": "npyfile",
+    "start_no": 0,
+    "data_vol": 1,
+    "temperature_name": "lab_temp",
+    "velocity_x_name": "lab_velo1",
+    "velocity_z_name": "lab_velo2",
+    "ra_name": "fea_ra",
+    "state_flag_name": "output_state_flag"
+  },
+
+  "grid": {
+    "Elx": 256,
+    "Elz": 256,
+    "output_num": 200
+  },
+
+  "pairing": {
+    "gap": 5,
+    "flag_check": "current"
+  },
+
+  "output": {
+    "training_data_dir": "data/data_driven_training/ra_1e7/training_dataset"
+  }
+}
