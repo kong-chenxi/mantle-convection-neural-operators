@@ -57,7 +57,7 @@ dev = [
 [project.urls]
 Homepage = "https://github.com/kong-chenxi/mantle-convection-neural-operators"
 Repository = "https://github.com/kong-chenxi/mantle-convection-neural-operators"
-Paper = "https://xxx/xxx"
+Paper = "https://doi.org/10.1093/gji/ggag255"
 Data = "https://data.caltech.edu/records/mx664-fpw98"
 
 [project.scripts]

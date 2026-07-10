@@ -1,12 +1,12 @@
 # Forward and Inverse Mantle Convection with Neural Operators
 
-Code, examples, and reproducibility scripts for the paper:
+Code and examples for the paper:
 
-**Forward and Inverse Mantle Convection with Neural Operators**  
+**[Forward and Inverse Mantle Convection with Neural Operators](https://doi.org/10.1093/gji/ggag255)**  
 Chenxi Kong, Michael Gurnis, and Zachary E. Ross  
 Accepted in *Geophysical Journal International*
 
-This repository contains the Python code used for forward and inverse mantle-convection experiments with neural operators. It covers 2-D thermal convection, Fourier neural operators, Stokes physics-informed neural operators, numerical data generation, and automatic-differentiation-based thermal state reconstruction.
+This repository contains the code used for forward and inverse mantle convection experiments with neural operators. It covers the forward and reverse convection neural operators, Stokes physics-informed neural operators, together with their training methods, diagnostics, their applications in the forward problem and the thermal state reconstruction.
 
 ## Overview
 
@@ -24,13 +24,13 @@ This repository contains the Python code used for forward and inverse mantle-con
 
 ## What This Repository Contains
 
-The paper uses four neural-operator components:
+The paper uses four neural operator components:
 
 | Component | Purpose |
 | --- | --- |
 | Forward convection neural operator $\mathbf{F}^{+n\Delta t}_{\phi}$ | Autoregressive forward thermal convection integrator. |
 | Variable Rayleigh number forward convection neural operator $\mathbf{F}^{+n\Delta t}_{\phi_\text{Ra}}$ | Autoregressive forward convection integrator with Rayleigh number supplied as an input channel. |
-| Reverse convection neural operator $\mathbf{F}^{-n\Delta t}_{\phi}$ | Autoregressive backward convection integrator of finite-time. |
+| Reverse convection neural operator $\mathbf{F}^{-n\Delta t}_{\phi}$ | Autoregressive backward (reverse) convection integrator of finite-time. |
 | Stokes physics-informed neural operator $\mathbf{S}_{\phi}$ | Physics-informed surrogate for the Stokes (flow) operator: solving velocity and pressure fields from temperature. |
 
 The repository also includes:
@@ -38,15 +38,15 @@ The repository also includes:
 - training and data-generation tools for random temperature fields, Underworld-readable `.h5` files, numerical convection runs, training arrays, and surrogate models;
 - application tools for loading pretrained checkpoints and running forward, reverse, Stokes PINO, and inverse convection workflows in notebooks.
 
-Large training datasets and pretrained checkpoints are expected to be hosted outside GitHub. Small example arrays are included under `data/`.
+Pretrained checkpoints are expected to be hosted at [Caltech Data](https://data.caltech.edu/records/mx664-fpw98).
 
 ## Repository Layout
 
 ```text
-configs/        Example JSON files for data generation, training, numerical runs, and integration.
+configs/        Example JSON files for the Python scripts at scripts/.
 docs/           Detailed installation, workflow, data-format, and model-registry notes.
 examples/       Notebook demos for loading models and running neural-operator applications.
-scripts/        Thin command-line wrappers around the package functions.
+scripts/        Programs utilized in the workflow.
 src/            Python source code.
 data/examples/  Small arrays used by the example notebooks.
 ```
@@ -61,10 +61,10 @@ cd mantle-convection-neural-operators
 python -m pip install -e .
 ```
 
-The neural-operator examples and the Underworld numerical workflows use different dependency stacks. The recommended environment files are:
+The neural operator examples and the Underworld numerical workflows use different dependency stacks. The recommended environment files are:
 
-- `docs/neural_operator.yml` for neural-operator inference, training, and notebooks;
-- `docs/numerical.yml` for Underworld-based numerical reproducibility workflows.
+- `docs/neural_operator.yml` for neural operator inference, training, and notebooks;
+- `docs/numerical.yml` for Underworld-based convection data generation workflows.
 
 See [docs/installation.md](docs/installation.md) for details.
 
@@ -119,8 +119,6 @@ Start with the notebooks in `examples/`:
 
 ## Main Workflows
 
-The paper workflow is:
-
 ```text
 random temperature fields
 -> npy2h5
@@ -149,7 +147,7 @@ src/neural_operators/configs/model_registry.json
 src/neural_operators/configs/model_registry.user.json
 ```
 
-The four stable model types are:
+The four supported model types are:
 
 - `forward_convection_neural_operator`
 - `variable_rayleigh_forward_convection_neural_operator`
@@ -158,7 +156,7 @@ The four stable model types are:
 
 ## Data and Checkpoints
 
-GitHub is used for code, small examples, and metadata. Full training data should be generated with the scripts provided, and model checkpoints should be downloaded separately from [Caltech Data](https://data.caltech.edu/records/mx664-fpw98). Direct checkpoint links are listed in [docs/model_registry.md](docs/model_registry.md).
+In addition to the code and examples stored in this Repository, full training data should be generated with the scripts provided, and model checkpoints should be downloaded separately from [Caltech Data](https://data.caltech.edu/records/mx664-fpw98). Direct checkpoint links are listed in [docs/model_registry.md](docs/model_registry.md).
 
 ## Citation
 
